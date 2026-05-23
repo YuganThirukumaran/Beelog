@@ -1,12 +1,16 @@
 package com.Xylem.Beelog.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
 
 @NoArgsConstructor
+@Setter
+@Getter
 @Entity
 @Table(name = "users")
 public class User {
