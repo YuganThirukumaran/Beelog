@@ -1,6 +1,8 @@
 package com.Xylem.Beelog.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -24,6 +26,8 @@ public class Comment {
     private Post post;
 
     @Column(columnDefinition = "TEXT")
+    @NotBlank
+    @Size(max = 100)
     private String content;
 
     @CreationTimestamp

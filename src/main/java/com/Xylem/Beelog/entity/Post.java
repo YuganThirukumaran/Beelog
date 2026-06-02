@@ -1,6 +1,10 @@
 package com.Xylem.Beelog.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -24,13 +28,16 @@ public class Post {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToMany(mappedBy = "Comment")
+    @OneToMany(mappedBy = "post")
+    @JsonIgnore
     private List<Comment> comments = new ArrayList<>();
 
-
+    @NotBlank
+    @Size(max = 170,min = 15)
     private String title;
 
     @Column(columnDefinition = "TEXT")
+    @NotBlank
     private String content;
 
     @CreationTimestamp

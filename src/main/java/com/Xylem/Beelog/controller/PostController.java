@@ -2,9 +2,12 @@ package com.Xylem.Beelog.controller;
 
 import com.Xylem.Beelog.entity.Post;
 import com.Xylem.Beelog.service.PostService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/posts")
@@ -16,24 +19,24 @@ public class PostController {
     }
 
     @GetMapping()
-    public ResponseEntity returnAllPosts(){
+    public ResponseEntity<List<Post>> returnAllPosts(){
         return ResponseEntity.status(HttpStatus.OK).body(postService.getAllPosts());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity returnPostById(@PathVariable Long id){
+    public ResponseEntity<Post> returnPostById(@PathVariable Long id){
         return ResponseEntity.status(HttpStatus.OK).body(postService.getPostById(id));
     }
 
     @PostMapping("/new")
-    public ResponseEntity newPost(@RequestBody Post post){
+    public ResponseEntity<Post> newPost(@Valid @RequestBody Post post){
         System.out.println(post.toString());
         post = postService.createPost(post);
         return ResponseEntity.status(HttpStatus.CREATED).body(post);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity updatePostById(@PathVariable Long id,@RequestBody Post post){
+    public ResponseEntity<Post> updatePostById(@Valid @PathVariable Long id,@RequestBody Post post){
         Post res = postService.updatePost(post,id);
         if(res == null){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
@@ -42,7 +45,7 @@ public class PostController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity deletePostById(@PathVariable Long id){
+    public ResponseEntity<Void> deletePostById(@PathVariable Long id){
         if(postService.deletePost(id)){
             return ResponseEntity.status(HttpStatus.OK).build();
         }

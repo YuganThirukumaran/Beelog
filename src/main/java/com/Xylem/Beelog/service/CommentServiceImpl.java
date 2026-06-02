@@ -20,10 +20,7 @@ public class CommentServiceImpl implements CommentService{
 
     @Override
     public List<Comment> getCommentsByPost(Long post_id){
-        if(commentRepository.existsByPostId(post_id)){
-            return commentRepository.findAllByPostId(post_id);
-        }
-        return null;
+        return commentRepository.findAllByPostId(post_id);
     }
 
     @Override
