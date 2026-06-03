@@ -1,6 +1,7 @@
 package com.Xylem.Beelog.service;
 
 import com.Xylem.Beelog.entity.Post;
+import com.Xylem.Beelog.exception.ResourceNotFoundException;
 import com.Xylem.Beelog.repository.PostRepository;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +24,7 @@ public class PostServiceImpl implements PostService{
     @Override
     public Post getPostById(Long id){
         return postRepository.findById(id).orElseThrow(
-                () -> new RuntimeException("Post with the Given ID :"+id+"not Found")
+                () -> new ResourceNotFoundException("Post with the Given ID :"+id+" Not Found")
         );
     }
 
@@ -38,7 +39,7 @@ public class PostServiceImpl implements PostService{
             post.setId(id);
             return postRepository.save(post);
         }else{
-            return null;
+            throw new ResourceNotFoundException("The ID : "+id+"of the Post You Entered is Not Found");
         }
     }
 
@@ -48,7 +49,7 @@ public class PostServiceImpl implements PostService{
             postRepository.deleteById(id);
             return true;
         }
-        return false;
+        throw new ResourceNotFoundException("The ID : "+id+"of the Post You Entered is Not Found");
     }
 
 }

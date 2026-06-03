@@ -1,6 +1,7 @@
 package com.Xylem.Beelog.service;
 
 import com.Xylem.Beelog.entity.Comment;
+import com.Xylem.Beelog.exception.ResourceNotFoundException;
 import com.Xylem.Beelog.repository.CommentRepository;
 import com.Xylem.Beelog.repository.PostRepository;
 import org.springframework.stereotype.Service;
@@ -26,7 +27,7 @@ public class CommentServiceImpl implements CommentService{
     @Override
     public Comment createComment(Comment comment,Long post_id){
         comment.setPost(postRepository.findById(post_id).orElseThrow(
-                () -> new RuntimeException("Post Not Found")
+                () -> new ResourceNotFoundException("The ID : "+post_id+"of the Post You Entered is Not Found")
         ));
         return commentRepository.save(comment);
     }
@@ -37,6 +38,6 @@ public class CommentServiceImpl implements CommentService{
             commentRepository.deleteById(id);
             return true;
         }
-        return false;
+        throw new ResourceNotFoundException("The ID : "+id+"of the Post You Entered is Not Found");
     }
 }
